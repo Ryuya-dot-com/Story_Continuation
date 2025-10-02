@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語ライティング課題（大学生向け）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg-secondary: #0f1420;
+      --panel: #151b2d;
+      --panel-hover: #1a2236;
+      --text: #e8ecff;
+      --text-secondary: #a8b3d1;
+      --text-muted: #6b7694;
+      --accent: #6366f1;
+      --accent-hover: #7c3aed;
+      --accent-light: rgba(99, 102, 241, 0.1);
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #1e293b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+    }
+
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body { 
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #0a0e1a 0%, #1a1f3a 50%, #0a0e1a 100%);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Header */
+    header { 
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 20, 32, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    header h1 { 
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #e8ecff 0%, #a8b3d1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Progress Steps */
+    .progress-steps {
+      display: flex;
+      gap: 8px;
+      padding: 16px 0;
+      overflow-x: auto;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .step.active {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .step.completed {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .step.active .step-number {
+      background: var(--accent);
+      color: white;
+    }
+
+    .step.completed .step-number {
+      background: var(--ok);
+      color: white;
+    }
+
+    /* Container */
+    .container { 
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 20px;
+      padding: 24px;
+      max-width: 1800px;
+      margin: 0 auto;
+    }
+
+    .container.with-sidebar {
+      grid-template-columns: 340px 1fr 380px;
+    }
+
+    @media (max-width: 1400px) {
+      .container {
+        grid-template-columns: 1fr 320px;
+        gap: 16px;
+        padding: 16px;
+      }
+      
+      .container.with-sidebar {
+        grid-template-columns: 300px 1fr 320px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .container,
+      .container.with-sidebar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card */
+    .card { 
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-xl);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .card h2 { 
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .card .body { 
+      padding: 24px;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label, .section-title { 
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .row { 
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input[type="text"] { 
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    button { 
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--panel-hover);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.primary { 
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    button.primary:hover {
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+
+    button.ghost { 
+      border-color: var(--border);
+      background: transparent;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Grid */
+    .grid { 
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Pills & Badges */
+    .pill { 
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .pill b {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .badge { 
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Textarea */
+    textarea { 
+      width: 100%;
+      min-height: 300px;
+      resize: vertical;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Phrase List */
+    .phrase-list { 
+      max-height: 560px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-secondary);
+    }
+
+    .phrase-list::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .phrase-list::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+
+    .phrase-list::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    .phrase-list::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    .phrase { 
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .phrase:last-child { 
+      border-bottom: none;
+    }
+
+    .phrase:hover {
+      background: var(--panel-hover);
+    }
+
+    .phrase .en { 
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phrase .ja {
+      color: var(--text-secondary);
+    }
+
+    /* Reading */
+    .reading { 
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 12px;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .reading b { 
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .reading-glossary { 
+      display: grid;
+      gap: 8px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-hover);
+      font-size: 13px;
+    }
+
+    .reading-glossary strong { 
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer { 
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Counter */
+    .counter { 
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 12px 16px;
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .counter b { 
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Timer */
+    .timer { 
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 12px 16px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+    }
+
+    .timer.warning {
+      color: var(--warn);
+      background: rgba(245, 158, 11, 0.1);
+      border-color: var(--warn);
+      animation: pulse 1s infinite;
+    }
+
+    .timer.danger {
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+      border-color: var(--danger);
+      animation: pulse 0.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .timer span { 
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* Judgement */
+    .judgement-header { 
+      display: grid;
+      gap: 16px;
+    }
+
+    .judgement-intro {
+      padding: 24px;
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      line-height: 1.7;
+    }
+
+    .judgement-stimulus { 
+      font-size: 64px;
+      font-weight: 800;
+      text-align: center;
+      padding: 48px 24px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      letter-spacing: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .judgement-stimulus.active {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .judgement-buttons { 
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .judgement-buttons button { 
+      font-size: 16px;
+      padding: 18px 16px;
+      font-weight: 700;
+    }
+
+    .judgement-progress { 
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 8px;
+    }
+
+    /* Translation */
+    .translation-list { 
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 32px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-secondary);
+    }
+
+    .translation-row { 
+      display: grid;
+      gap: 8px;
+    }
+
+    .translation-label { 
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .translation-row input { 
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .translation-row input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    /* Toast */
+    .toast-container { 
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      display: grid;
+      gap: 12px;
+      z-index: 1000;
+      max-width: 400px;
+    }
+
+    .toast { 
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--text);
+      box-shadow: var(--shadow-xl);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .toast.success {
+      border-color: var(--ok);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .toast.warning {
+      border-color: var(--warn);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .toast.error {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Utilities */
+    .full { 
+      grid-column: 1 / -1;
+    }
+
+    .hidden { 
+      display: none !important;
+    }
+
+    .muted { 
+      color: var(--text-secondary);
+    }
+
+    .keyboard-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-family: 'Monaco', 'Courier New', monospace;
+    }
+
+    /* Welcome Screen */
+    .welcome-screen {
+      min-height: calc(100vh - 80px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .welcome-card {
+      max-width: 600px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+    }
+
+    .welcome-header {
+      padding: 48px 48px 32px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .welcome-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #e8ecff 0%, #a8b3d1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-header p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .welcome-body {
+      padding: 48px;
+    }
+
+    .welcome-info {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .welcome-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .welcome-info ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .welcome-info li {
+      padding: 8px 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .welcome-info li::before {
+      content: '✓';
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .form-section {
+      margin-bottom: 32px;
+    }
+
+    .form-section h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .form-group-welcome {
+      margin-bottom: 20px;
+    }
+
+    .form-group-welcome label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .form-group-welcome input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .form-group-welcome input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .welcome-button {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .welcome-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+    }
+
+    .welcome-button:active {
+      transform: translateY(0);
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 12px;
+      }
+
+      .card .body {
+        padding: 16px;
+      }
+
+      .judgement-stimulus {
+        font-size: 48px;
+        min-height: 150px;
+      }
+
+      .translation-row {
+        grid-template-columns: 1fr;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <header id="mainHeader">
+    <h1>英語ライティング課題｜Story Continuation & Composition</h1>
+  </header>
+
+  <!-- Welcome Screen -->
+  <div id="welcomeScreen" class="welcome-screen">
+    <div class="welcome-card">
+      <div class="welcome-header">
+        <h1>英語ライティング課題</h1>
+        <p>Story Continuation & Composition</p>
+      </div>
+      <div class="welcome-body">
+        <div class="welcome-info">
+          <h3>タスクの概要</h3>
+          <ul>
+            <li>単語判断タスク（事前）：約5分</li>
+            <li>ライティングタスク1：20分（100-150語）</li>
+            <li>ライティングタスク2：20分（200-250語）</li>
+            <li>単語判断タスク（事後）：約5分</li>
+            <li>意味記入テスト：5分</li>
+          </ul>
+        </div>
+
+        <div class="form-section">
+          <h3>受講者情報を入力してください</h3>
+          <div class="form-group-welcome">
+            <label for="nameInput">氏名</label>
+            <input id="nameInput" type="text" placeholder="例：山田太郎" />
+          </div>
+          <div class="form-group-welcome">
+            <label for="sidInput">学籍番号</label>
+            <input id="sidInput" type="text" placeholder="数字を入力してください" />
+          </div>
+        </div>
+
+        <button id="welcomeStartBtn" class="welcome-button">
+          課題を開始する
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container hidden" id="mainContainer">
+    <!-- 左：受講者情報 / 進行制御 -->
+    <aside class="card hidden" id="participantCard">
+      <div class="card-header">
+        <h2>受講者情報</h2>
+      </div>
+      <div class="body grid">
+        <div class="form-group">
+          <label>氏名 / 学籍番号</label>
+          <div class="row">
+            <input id="name" type="text" placeholder="氏名" />
+            <input id="sid" type="text" placeholder="学籍番号" />
+          </div>
+        </div>
+        <button id="startBtn" class="primary">
+          <span>開始</span>
+        </button>
+        <div id="orderInfo" class="muted hidden" style="font-size: 13px; line-height: 1.6;"></div>
+
+        <hr />
+        
+        <div class="grid">
+          <div class="pill">
+            <span>Task1:</span>
+            <b>20分</b>
+            <span>目安</span>
+            <b>100–150語</b>
+          </div>
+          <div class="pill">
+            <span>Task2:</span>
+            <b>15分</b>
+            <span>目安</span>
+            <b>200–250語</b>
+          </div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div id="progressSteps" class="progress-steps hidden">
+          <div class="step" data-step="pre">
+            <span class="step-number">1</span>
+            <span>事前測定</span>
+          </div>
+          <div class="step" data-step="writing">
+            <span class="step-number">2</span>
+            <span>ライティング</span>
+          </div>
+          <div class="step" data-step="post">
+            <span class="step-number">3</span>
+            <span>事後測定</span>
+          </div>
+          <div class="step" data-step="translation">
+            <span class="step-number">4</span>
+            <span>翻訳</span>
+          </div>
+          <div class="step" data-step="complete">
+            <span class="step-number">5</span>
+            <span>完了</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中央：読解＋執筆エリア -->
+    <main class="card">
+      <div class="body grid">
+        <div id="judgementBlock" class="grid hidden">
+          <div id="judgementIntro" class="judgement-header">
+            <div class="judgement-intro">
+              <p style="margin-bottom: 12px;">表示された単語の意味を知っているかどうか、キーボードの <span class="keyboard-hint">J</span>（知っている）または <span class="keyboard-hint">F</span>（知らない）で回答してください。</p>
+              <p style="margin-bottom: 12px;">タップ操作の場合は下のボタンを使用してください。反応はできるだけ速く行ってください。</p>
+              <p style="margin-bottom: 12px;"><span class="keyboard-hint">Space</span> を押すか、ボタンをクリックして練習を開始します。</p>
+              <p style="color: var(--warn);">最初に練習問題で操作を確認してから本番に進みます。</p>
+            </div>
+            <button id="judgementStartBtn" class="primary" type="button">
+              <span class="keyboard-hint">Space</span>
+              <span>またはクリックで開始</span>
+            </button>
+          </div>
+
+          <div id="judgementTask" class="grid hidden">
+            <div class="judgement-stimulus" id="judgementPhrase">ready</div>
+            <div class="judgement-buttons">
+              <button id="judgementNoBtn" class="ghost">
+                知らない <span class="keyboard-hint">F</span>
+              </button>
+              <button id="judgementYesBtn" class="primary">
+                知っている <span class="keyboard-hint">J</span>
+              </button>
+            </div>
+            <div class="judgement-progress hidden" id="judgementProgress">0 / 0</div>
+            <div class="judgement-progress hidden" id="judgementPhaseLabel"></div>
+          </div>
+
+          <div id="judgementPracticeComplete" class="grid hidden">
+            <div class="judgement-intro">
+              <p style="margin-bottom: 12px;">✓ 練習が終わりました。本番を開始してください。</p>
+              <p style="margin-bottom: 12px; color: var(--accent);">各刺激の前に注視点（+）が約0.5秒表示されます。</p>
+              <p style="margin-bottom: 12px; color: var(--text-secondary);">所要時間は約5分です。</p>
+              <p style="color: var(--warn);">本番ではフィードバックは提示されません。</p>
+            </div>
+            <div class="judgement-buttons">
+              <button id="judgementPracticeRetryBtn" class="ghost" type="button">
+                もう一度練習する
+              </button>
+              <button id="judgementPracticeContinueBtn" class="primary" type="button">
+                <span class="keyboard-hint">Space</span>
+                <span>またはクリックで本番開始</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="judgementComplete" class="grid hidden">
+            <div class="judgement-intro">
+              ✓ 単語判断タスクが完了しました。続行してください。
+            </div>
+            <button id="judgementContinueBtn" class="primary">続行</button>
+          </div>
+        </div>
+
+        <div id="readingBlock" class="grid hidden">
+          <div class="card-header" style="margin: -24px -24px 16px; padding: 20px 24px;">
+            <h2>読解テキスト（Task1で参照）</h2>
+          </div>
+          <div class="reading" id="readingText"></div>
+          <div class="reading-glossary" id="readingGlossary"></div>
+        </div>
+
+        <div id="taskBlock" class="grid hidden">
+          <div class="card-header" style="margin: -24px -24px 16px; padding: 20px 24px;">
+            <h2 id="taskTitle">Task</h2>
+            <div class="card-subtitle" id="taskPrompt"></div>
+          </div>
+          
+          <div class="timer">
+            <span>⏱ 残り時間:</span>
+            <b id="timerDisplay">00:00</b>
+            <span id="timerNote"></span>
+          </div>
+
+          <div class="counter">
+            <span>📝 語数: <b id="wordCount">0</b></span>
+            <span id="wordNote"></span>
+          </div>
+
+          <textarea id="writing" placeholder="ここに英語で回答を書いてください…"></textarea>
+
+          <div class="footer">
+            <button id="nextBtn" class="primary hidden">次へ</button>
+          </div>
+        </div>
+
+        <div id="breakBlock" class="grid hidden">
+          <div class="card-header" style="margin: -24px -24px 16px; padding: 20px 24px;">
+            <h2>休憩時間</h2>
+            <div class="card-subtitle">次のタスクに進む前に少し休憩しましょう</div>
+          </div>
+          <div class="judgement-intro" style="text-align: center; padding: 48px 24px;">
+            <p style="font-size: 18px; margin-bottom: 24px; color: var(--ok);">✓ Task 1が完了しました！</p>
+            <p style="margin-bottom: 16px; font-size: 15px;">お疲れさまでした。</p>
+            <p style="margin-bottom: 24px;">準備ができたら、次のタスクに進んでください。</p>
+            <p style="color: var(--text-secondary); font-size: 14px;">次のタスクも同様に、Target Wordsを使用して英語で記述します。</p>
+          </div>
+          <div class="footer" style="justify-content: center;">
+            <button id="breakContinueBtn" class="primary" style="font-size: 16px; padding: 16px 32px;">
+              <span class="keyboard-hint">Space</span>
+              <span>またはクリックでTask 2へ</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="translationBlock" class="grid hidden">
+          <div class="card-header" style="margin: -24px -24px 16px; padding: 20px 24px;">
+            <h2>意味記入テスト</h2>
+            <div class="card-subtitle">割り当てられた Target Words の意味を記入してください</div>
+          </div>
+          <div class="muted" style="margin-bottom: 16px; padding: 12px; background: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border);">
+            意味がわからない場合は空欄のままで構いません。
+          </div>
+          <div id="translationList" class="translation-list"></div>
+          <div class="footer">
+            <button id="translationSubmitBtn" class="primary">回答を保存</button>
+          </div>
+        </div>
+
+        <div id="completionBlock" class="grid hidden">
+          <div class="card-header" style="margin: -24px -24px 16px; padding: 20px 24px;">
+            <h2>✓ 提出準備</h2>
+            <div class="card-subtitle">すべての記録が整理されました</div>
+          </div>
+          <div class="muted" style="padding: 16px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; border: 1px solid var(--ok);">
+            Excelファイルを保存し、指定の提出先にアップロードしてください。
+          </div>
+          <div class="footer">
+            <button id="downloadExcelBtn" class="primary">
+              <span>📥</span>
+              <span>Excelをダウンロード</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 右：単語（英語×日本語） -->
+    <aside class="card" id="phraseCard">
+      <div class="card-header">
+        <h2>Target Words</h2>
+        <div class="card-subtitle">現在のタスクで使用する項目のみ表示されます</div>
+      </div>
+      <div class="body">
+        <div id="phraseList" class="phrase-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toastContainer" class="toast-container hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
